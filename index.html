@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioFalak | منصة فلك الأحياء</title>
+    <!-- Fonts: Tajawal or Cairo for Arabic, Inter for English -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700;800;900&family=Montserrat:wght@400;600;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- jspdf & html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Top Navigation -->
+        <header class="navbar new-header-design">
+            <div class="header-watermark"></div>
+
+            <!-- Language Toggle -->
+            <div class="nav-actions">
+                <button id="lang-toggle" class="btn btn-lang-pill">English</button>
+                <button id="forms-link-btn" class="btn btn-forms-feedback"
+                    title="رأيك يهمنا / Your Feedback Matters">
+                    <span class="forms-icon-wrap">
+                        <i data-lucide="message-circle-heart"></i>
+                    </span>
+                    <span class="forms-label" data-i18n="feedbackBtn">رأيك يهمنا</span>
+                    <span class="forms-pulse-ring"></span>
+                </button>
+            </div>
+
+            <div class="logo-area-centered">
+                <div class="title-row">
+                    <i data-lucide="graduation-cap" class="header-cap-icon"></i>
+                    <h1 id="app-title" data-i18n="appTitle">BioFalak: Together Towards Excellence</h1>
+                </div>
+                <div class="subtitle-row">
+                    <span id="dyn-school">مدرسة أسماء بنت النعمان الثانوية</span>
+                    <span class="dash-separator">—</span>
+                    <span id="dyn-teacher">Teacher Amani Kettaneh</span>
+                </div>
+            </div>
+
+            <div class="nav-actions-spacer logo-spacer-left">
+                <img src="Gemini_Generated_Image_ta4i2zta4i2zta4i.png" id="platform-left-logo" alt="BioFalak Logo"
+                    class="platform-logo-img">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Section 1: Teacher Identity & Details -->
+            <section id="teacher-identity" class="card">
+                <h2 data-i18n="teacherIdentityTitle">إعدادات المعلم والمدرسة</h2>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label data-i18n="teacherName">اسم المعلم</label>
+                        <input type="text" id="t-name" placeholder="أدخل اسمك"
+                            data-i18n-placeholder="teacherNamePlaceholder">
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="schoolName">اسم المدرسة</label>
+                        <input type="text" id="t-school" placeholder="أدخل اسم المدرسة"
+                            data-i18n-placeholder="schoolNamePlaceholder">
+                    </div>
+                </div>
+
+                <hr class="card-divider">
+
+                <h2 data-i18n="classSettings">إعدادات الفصل الدراسي</h2>
+                <div class="form-grid compact-grid">
+                    <div class="input-group">
+                        <label data-i18n="term">الفصل الدراسي (الترم)</label>
+                        <select id="t-term" class="dropdown-selector"></select>
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="grade">الصف الدراسي</label>
+                        <select id="t-grade" class="dropdown-selector"></select>
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="track">المسار</label>
+                        <select id="t-track" class="dropdown-selector"></select>
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="section">الشعبة (رقم الفصل)</label>
+                        <select id="t-section" class="dropdown-selector"></select>
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="subject">المادة الدراسية</label>
+                        <select id="t-subject" class="dropdown-selector"></select>
+                    </div>
+                </div>
+
+                <hr class="card-divider">
+
+                <div class="input-group">
+                    <label data-i18n="sessionDetails">تفاصيل الحصة (اليوم، التاريخ، الحصة)</label>
+                    <div class="session-inputs">
+                        <div class="icon-input">
+                            <i data-lucide="calendar-days"></i>
+                            <input type="text" id="t-day" placeholder="اليوم" data-i18n-placeholder="day">
+                        </div>
+                        <div class="icon-input">
+                            <i data-lucide="calendar"></i>
+                            <input type="date" id="t-date">
+                        </div>
+                        <div class="icon-input">
+                            <i data-lucide="clock"></i>
+                            <input type="number" id="t-period" placeholder="رقم الحصة" data-i18n-placeholder="period"
+                                min="1" max="10">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Podium -->
+            <section id="podium-section" class="card">
+                <div class="section-header">
+                    <h2>
+                        <i data-lucide="trophy" class="trophy-icon"></i>
+                        <span data-i18n="topLeadersTitle">Top Leaders</span>
+                    </h2>
+                </div>
+                <div class="podium-wrapper" id="podium-container">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Global Task Control & Roster -->
+            <section id="student-management" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 data-i18n="studentManagementTitle">المهام وسجل الفصل (معزول)</h2>
+                        <span class="active-class-badge" id="active-class-label">الصف - المسار - الشعبة</span>
+                    </div>
+                    <div class="header-actions">
+                        <button id="import-btn" class="btn btn-outline">
+                            <i data-lucide="users"></i> <span data-i18n="bulkImport">إضافة طلاب</span>
+                        </button>
+                        <button id="export-csv-btn" class="btn btn-csv">
+                            <i data-lucide="sheet"></i> <span data-i18n="exportMatrix">تصدير التقرير (CSV)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Global Task & Points Toolbar -->
+                <div class="task-toolbar">
+                    <div class="toolbar-group task-select-group">
+                        <label data-i18n="taskType">نوع المهمة (Task)</label>
+                        <select id="global-task" class="dropdown-selector">
+                            <option value="Pre-Assessment" data-i18n="taskPreAss">Pre-Assessment (تقويم قبلي)</option>
+                            <option value="Formative Assessment" data-i18n="taskFormAss">Formative Assessment (تقويم تكويني)</option>
+                            <option value="Summative Assessment" data-i18n="taskSumAss">Summative Assessment (تقويم ختامي)</option>
+                            <option value="Higher Order Thinking" data-i18n="taskHOT">Higher Order Thinking (مهارات التفكير العليا)</option>
+                            <option value="Lab Work" data-i18n="taskLab">Lab Work (العمل المخبري)</option>
+                            <option value="Creative Mapping" data-i18n="taskMap">Creative Mapping (خرائط إبداعية)</option>
+                            <option value="Group Activity" data-i18n="taskGroup">Group Activity (نشاط جماعي)</option>
+                            <option value="Discipline" data-i18n="taskDisc">Discipline (انضباط)</option>
+                            <option value="Legacy Points" data-i18n="taskLegacy" class="option-hidden">نقاط سابقة</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group points-select-group">
+                        <label data-i18n="pointsVal">النقاط (Points)</label>
+                        <select id="global-points" class="dropdown-selector points-dropdown">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group bulk-actions-group">
+                        <label data-i18n="bulkActions">إجراءات جماعية</label>
+                        <div class="bulk-btns">
+
+                            <!-- Mark All Present -->
+                            <button class="btn btn-bulk-present" id="bulk-present-btn"
+                                title="حضور للكل / Mark All Present">
+                                <i data-lucide="check-square"></i>
+                                <span>حضور</span>
+                            </button>
+
+                            <!-- Mark All Absent -->
+                            <button class="btn btn-bulk-absent" id="bulk-absent-btn"
+                                title="غياب للكل / Mark All Absent">
+                                <i data-lucide="user-x"></i>
+                                <span>غياب للكل</span>
+                            </button>
+
+                            <!-- Add Points 1-20 to All -->
+                            <div class="bulk-select-wrap bulk-add-wrap">
+                                <i data-lucide="plus-circle"></i>
+                                <select id="bulk-add-select" class="bulk-range-select" title="منح نقاط للكل">
+                                    <option value="">منح للكل</option>
+                                </select>
+                            </div>
+
+                            <!-- Subtract Points 1-20 from All -->
+                            <div class="bulk-select-wrap bulk-sub-wrap">
+                                <i data-lucide="minus-circle"></i>
+                                <select id="bulk-sub-select" class="bulk-range-select" title="حذف نقاط للكل">
+                                    <option value="">حذف للكل</option>
+                                </select>
+                            </div>
+
+                            <!-- Clear All Points -->
+                            <button class="btn btn-bulk-clear" id="bulk-clear-btn"
+                                title="مسح النقاط / Clear All Points">
+                                <i data-lucide="eraser"></i>
+                                <span>مسح الكل</span>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Bulk Import Modal -->
+                <div id="import-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3 data-i18n="importStudents">استيراد الطلاب (يفصل بينهم بفاصلة أو سطر جديد)</h3>
+                        <p class="modal-help" data-i18n="importHelp">سيتم إضافة الطلاب إلى الفصل المحدد حالياً فقط.</p>
+                        <textarea id="import-text" rows="5"></textarea>
+                        <div class="modal-actions">
+                            <button id="save-import" class="btn btn-primary" data-i18n="save">حفظ</button>
+                            <button id="cancel-import" class="btn btn-secondary" data-i18n="cancel">إلغاء</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="students-list" id="students-grid">
+                    <!-- Vertical List Rows populated via JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Premium Copyright Footer -->
+        <footer class="app-footer" id="rights-footer">
+            <div class="footer-inner">
+                <div class="footer-brand-row">
+                    <img src="Gemini_Generated_Image_ta4i2zta4i2zta4i.png" alt="BioFalak Logo" class="footer-logo">
+                    <span class="footer-brand-name">BioFalak</span>
+                </div>
+                <div class="footer-copyright">
+                    <span>Copyright &copy; 2026 BioFalak</span>
+                    <span class="footer-divider">&#9679;</span>
+                    <span>Created by <strong>Amani Kettaneh</strong></span>
+                    <span class="footer-divider">&#9679;</span>
+                    <span>All rights reserved.</span>
+                </div>
+                <p class="footer-rights">مدرسة أسماء بنت النعمان الثانوية للبنات &mdash; إمارة دبي</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Certificate Preview Modal -->
+    <div id="cert-modal" class="modal hidden">
+        <div class="modal-content cert-modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="certPreviewModal">معاينة الشهادة (Certificate Preview)</h3>
+                <button id="close-cert-modal" class="btn-close">&times;</button>
+            </div>
+
+            <div class="cert-preview-wrapper" id="cert-preview-wrapper">
+                <div id="certificate-template" class="certificate-page uae-premium-cert">
+                    <div class="cert-watermark-bg"></div>
+                    <div class="cert-border-outer">
+                        <div class="cert-border-inner">
+                            <!-- Titles -->
+                            <div class="cert-titles-wrapper">
+                                <h1 class="cert-title" data-i18n="certTitle">شهادة شكر وتقدير</h1>
+                                <h3 class="cert-subtitle" data-i18n="certSubtitle">Together Towards Excellence / معاً نحو التميز</h3>
+                            </div>
+
+                            <!-- Body Text -->
+                            <div class="cert-body-combined">
+                                <p class="cert-intro" data-i18n="certIntro">بكل فخر واعتزاز، نُشيد بالجهود المتميزة التي تبذلها الطالبة:</p>
+
+                                <h2 class="cert-student-name" id="cert-student-name">[STUDENT_NAME]</h2>
+
+                                <div class="cert-subject-row">
+                                    <svg viewBox="0 0 24 24" class="lotus-icon">
+                                        <path fill="currentColor"
+                                            d="M12 2.5c0 0 2.5 5 4 7 2 2.5 5 4.5 6.5 6.5-1.5.5-4 .5-6 1.5C14.5 19 12 21.5 12 21.5s-2.5-2.5-4.5-4c-2-1-4.5-1-6-1.5 1.5-2 4.5-4 6.5-6.5 1.5-2 4-7 4-7z" />
+                                    </svg>
+                                    <span id="cert-active-subject" class="dynamic-subject-val">[SUBJECT]</span>
+                                    <svg viewBox="0 0 24 24" class="lotus-icon">
+                                        <path fill="currentColor"
+                                            d="M12 2.5c0 0 2.5 5 4 7 2 2.5 5 4.5 6.5 6.5-1.5.5-4 .5-6 1.5C14.5 19 12 21.5 12 21.5s-2.5-2.5-4.5-4c-2-1-4.5-1-6-1.5 1.5-2 4.5-4 6.5-6.5 1.5-2 4-7 4-7z" />
+                                    </svg>
+                                </div>
+
+                                <p class="cert-school-name" id="cert-school-val">[SCHOOL_NAME]</p>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="cert-dotted-divider"></div>
+
+                            <!-- Signatures -->
+                            <div class="cert-signatures-row">
+                                <div class="cert-sig-box">
+                                    <p><span data-i18n="teacherSignLabel">المعلمة:</span> <span id="cert-teacher-val">[TEACHER_NAME]</span></p>
+                                </div>
+                                <div class="cert-sig-box date-box">
+                                    <p><span data-i18n="dateSignLabel">التاريخ:</span> <span id="cert-date-val">[DATE_DYNAMIC]</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Absolute Solid Bottom Bar -->
+                    <div class="cert-solid-footer" data-i18n="certRightsFull">
+                        جميع الحقوق محفوظة باسم الأستاذة أماني كتانه - مدرسة أسماء بنت النعمان الثانوية للبنات 2026
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions modal-actions-centered">
+                <button id="download-cert-btn" class="btn btn-primary">
+                    <i data-lucide="download"></i> <span data-i18n="downloadPdf">تحميل كملف PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Export Trigger (CSV) -->
+    <a id="csv-downloader" class="csv-downloader-hidden"></a>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
